@@ -59,9 +59,9 @@ class ZCode:
 					case ZCode.Token.IMPORT_STMT:
 						Output.append(f"#include <{''.join(Line[1:])}>")
 					case ZCode.Token.PRINT_STMT:
-						Output.append(f"std::cout << {''.join(Line[1:])};")
+						Output.append(f"std::cout << {' '.join(Line[1:])};")
 					case ZCode.Token.INPUT_STMT:
-						Output.append(f"std::cin >> {''.join(Line[1:])};")
+						Output.append(f"std::cin >> {' '.join(Line[1:])};")
 					case ZCode.Token.SUB_DEF:
 						Output.append(f"auto {' '.join(Line[1:])} " + "{")
 					case ZCode.Token.INT:
@@ -90,7 +90,8 @@ class ZCode:
 			print("ZCode is a language I made in one day. I started around 1:00PM, did a few things and worked on it bit by bit as I went through the day, and finished at 9:20PM.")
 			print("\nAlso, if the usage below is followed, it should print the entire ZCode script, compiled into C++.\n")
 			print("--- Python Usage ---")
-			print("import zcode")
+			print("from ZCode import *")
 			print("import os")
 			print(r"print('\n'.join(ZCode.Compiler.Compile(ZCode.Lexer.LexScript(open(os.path.abspath('myfile.zc')).read()))))")
-ZCode.Main.Intro()
+if __name__ == "__main__":
+	ZCode.Main.Intro()
